@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>לומדים למבחן במדעים כיתה ט׳</title>
+<style>
+:root{--bg:#f6f8fb;--card:#fff;--ink:#1d2a3a;--mute:#5b6b7d;--line:#dfe6ee;--brand:#2563eb;--soft:#e6eefc;--ok:#15803d;--oks:#e3f5e9;--bad:#b91c1c;--bads:#fde8e8;--warn:#92400e;--warns:#fdf0dc;--mk:#fff0a6}
+@media (prefers-color-scheme:dark){:root{--bg:#11161d;--card:#1a222c;--ink:#e8eef5;--mute:#9fb0c2;--line:#2a3441;--brand:#6ea0ff;--soft:#1d2a44;--ok:#5fd08a;--oks:#173424;--bad:#ff8a8a;--bads:#3a1c1c;--warn:#f0b464;--warns:#3a2d17;--mk:#5a4b10}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Heebo","Assistant","Segoe UI",Arial,sans-serif;font-size:21px;line-height:2}
+button,select,input{font:inherit}
+button{cursor:pointer}
+mark{background:var(--mk);color:inherit;padding:0 5px;border-radius:6px;font-weight:700}
+.top{position:sticky;top:0;z-index:5;background:var(--card);border-bottom:1px solid var(--line)}
+.bar{height:7px;background:var(--line)}
+.bar i{display:block;height:100%;width:0;background:var(--brand);transition:width .35s}
+.tools{max-width:960px;margin:0 auto;padding:6px 14px;display:flex;gap:8px;flex-wrap:wrap;align-items:center;font-size:17px}
+.tools .sp{flex:1}
+.sm{background:var(--bg);border:2px solid var(--line);color:var(--ink);border-radius:10px;padding:2px 12px;font-size:16px;line-height:1.8}
+.sm.on{background:var(--brand);border-color:var(--brand);color:#fff}
+select.sm{padding:2px 6px}
+#tm{color:var(--mute);min-width:50px;display:inline-block}
+header{max-width:960px;margin:0 auto;padding:12px 16px 0}
+h1{font-size:28px;margin:0}
+.sub{color:var(--mute);font-size:17px;margin:0}
+nav{max-width:960px;margin:8px auto;padding:0 14px;display:flex;gap:8px;flex-wrap:wrap}
+nav button{flex:1 1 140px;background:var(--card);border:2px solid var(--line);border-radius:12px;padding:6px 8px;color:var(--ink);font-weight:600}
+nav button.on{border-color:var(--brand);background:var(--soft);color:var(--brand)}
+main{max-width:960px;margin:0 auto;padding:4px 16px 70px}
+h2{font-size:25px;margin:22px 0 6px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px}
+.card,.box{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px 20px}
+.box{margin-top:12px}
+.card.wide{grid-column:1/-1}
+.card h3{margin:0;font-size:23px;color:var(--brand)}
+.card p{margin:4px 0}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:8px}
+.say{background:var(--soft);color:var(--brand);border:0;border-radius:10px;padding:2px 14px;font-size:16px;font-weight:700}
+.simple{margin-top:8px;background:var(--warns);color:var(--warn);border-radius:12px;padding:8px 14px;font-size:19px}
+.lnk{background:none;border:0;color:var(--brand);text-decoration:underline;padding:0;font-size:17px}
+.go{background:var(--brand);color:#fff;border:0;border-radius:12px;padding:8px 22px;font-weight:700;font-size:20px}
+.alt{background:var(--card);color:var(--ink);border:2px solid var(--line);border-radius:12px;padding:8px 18px;font-size:19px}
+.q{font-size:23px;font-weight:700}
+.qh{display:flex;gap:10px;justify-content:space-between;align-items:flex-start}
+.opt{display:block;width:100%;text-align:right;background:var(--bg);border:2px solid var(--line);border-radius:14px;padding:10px 16px;margin:10px 0;color:var(--ink);font-size:21px}
+.opt:hover:not(:disabled){border-color:var(--brand)}
+.opt.ok{background:var(--oks);border-color:var(--ok)}
+.opt.bad{background:var(--bads);border-color:var(--bad)}
+input[type=text]{width:100%;padding:8px 14px;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:var(--ink);font-size:21px;margin:2px 0 8px}
+label{font-size:18px;color:var(--mute)}
+.fb{margin-top:12px;padding:12px 16px;border-radius:14px}
+.fb.ok{background:var(--oks);color:var(--ok)}
+.fb.bad{background:var(--bads);color:var(--bad)}
+.fb b{display:block}
+.hint{margin-top:8px;background:var(--soft);border-radius:12px;padding:6px 14px;font-size:19px}
+.iso{display:inline-flex;align-items:center;gap:3px;direction:ltr;font-weight:700}
+.iso .n{display:flex;flex-direction:column;font-size:.55em;line-height:1.2;text-align:right}
+.sim{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+select.big{width:100%;padding:6px 10px;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:var(--ink);font-size:20px}
+.res{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:12px}
+.res div{background:var(--soft);border-radius:14px;padding:6px 12px;text-align:center;font-size:18px}
+.res b{display:block;font-size:26px}
+.res .ch{outline:3px solid var(--brand)}
+.eq{font-size:44px;text-align:center;margin:10px 0;direction:ltr}
+.score{font-size:46px;font-weight:800;text-align:center;color:var(--brand)}
+.rev{margin:10px 0;padding:10px 16px;border-radius:14px;background:var(--bads);color:var(--bad)}
+.rev b{display:block;color:var(--ink)}
+body.focus .hf,body.focus nav,body.focus .sub{display:none}
+body.focus main{max-width:760px}
+body.focus .q{font-size:26px}
+body.focus .opt{padding:16px 18px}
+</style>
+</head>
+<body>
+<div class="top">
+  <div class="bar"><i id="bar"></i></div>
+  <div class="tools">
+    <button class="sm" id="focusBtn" onclick="toggleFocus()">מצב מיקוד: כבוי</button>
+    <button class="sm" onclick="pauseTTS()" id="pz">השהה הקראה</button>
+    <button class="sm" onclick="stopTTS()">עצור הקראה</button>
+    <select class="sm" id="rate" onchange="rate=+this.value" aria-label="מהירות דיבור"><option value="1">מהירות רגילה</option><option value="0.7">מהירות איטית</option></select>
+    <span class="sp"></span>
+    <span id="tm">0:00</span><button class="sm" id="tmBtn" onclick="toggleTimer()">הסתר טיימר</button>
+  </div>
+</div>
+<header><h1>לומדים למבחן במדעים</h1><p class="sub">כיתה ט׳, דצמבר 2026. כרטיסייה אחת בכל פעם, ואחר כך תרגול.</p></header>
+<nav id="nav"></nav>
+<main id="main"></main>
+
+<script>
+/* ---------- helpers ---------- */
+const $=id=>document.getElementById(id);
+const iso=(A,Z,s)=>`<span class="iso"><span class="n"><span>${A}</span><span>${Z}</span></span><span>${s}</span></span>`;
+const SUB={'₀':0,'₁':1,'₂':2,'₃':3,'₄':4,'₅':5,'₆':6,'₇':7,'₈':8,'₉':9};
+const norm=s=>String(s).replace(/[₀-₉]/g,c=>SUB[c]).replace(/[\u200e\u200f\s\-_.,־]/g,'').toLowerCase();
+const rnd=a=>a[Math.floor(Math.random()*a.length)];
+const shuf=a=>a.map(x=>[Math.random(),x]).sort((x,y)=>x[0]-y[0]).map(x=>x[1]);
+const EL={2:['He','הליום'],3:['Li','ליתיום'],6:['C','פחמן'],7:['N','חנקן'],8:['O','חמצן'],9:['F','פלואור'],10:['Ne','נאון'],11:['Na','נתרן'],14:['Si','צורן'],15:['P','זרחן'],16:['S','גופרית'],17:['Cl','כלור'],18:['Ar','ארגון'],81:['Tl','תליום'],82:['Pb','עופרת'],83:['Bi','ביסמוט'],84:['Po','פולוניום'],85:['At','אסטטין'],86:['Rn','ראדון'],87:['Fr','פרנציום'],88:['Ra','רדיום'],89:['Ac','אקטיניום'],90:['Th','תוריום'],91:['Pa','פרוטקטיניום'],92:['U','אורניום']};
+const sym=z=>EL[z]?EL[z][0]:'?', nm=z=>EL[z]?EL[z][1]:'יסוד אחר';
+const step=(Z,A,r)=>r==='a'?[Z-2,A-4]:r==='b'?[Z+1,A]:[Z,A];
+const RN={a:'אלפא',b:'בטא',g:'גאמא'};
+
+/* ---------- text to speech ---------- */
+let rate=1,voice=null,paused=false;
+const TTS='speechSynthesis' in window;
+function loadVoices(){if(!TTS)return;voice=speechSynthesis.getVoices().find(v=>v.lang.toLowerCase().replace('_','-').startsWith('he'))||null}
+if(TTS){loadVoices();speechSynthesis.onvoiceschanged=loadVoices}
+function speak(t){
+  if(!TTS){alert('הדפדפן הזה לא תומך בהקראה. נסו Chrome או Edge.');return}
+  speechSynthesis.cancel();paused=false;$('pz').textContent='השהה הקראה';
+  const u=new SpeechSynthesisUtterance(t.replace(/\s+/g,' '));
+  u.lang='he-IL';if(voice)u.voice=voice;u.rate=rate;speechSynthesis.speak(u);
+}
+function sayEl(id){speak($(id).innerText)}
+function stopTTS(){if(TTS){speechSynthesis.cancel();paused=false;$('pz').textContent='השהה הקראה'}}
+function pauseTTS(){if(!TTS)return;if(paused){speechSynthesis.resume();paused=false;$('pz').textContent='השהה הקראה'}else{speechSynthesis.pause();paused=true;$('pz').textContent='המשך הקראה'}}
+
+/* ---------- timer, focus, progress ---------- */
+let t0=Date.now(),focus=false;
+setInterval(()=>{const s=Math.floor((Date.now()-t0)/1000);$('tm').textContent=Math.floor(s/60)+':'+String(s%60).padStart(2,'0')},1000);
+function toggleTimer(){const h=$('tm').style.display==='none';$('tm').style.display=h?'':'none';$('tmBtn').textContent=h?'הסתר טיימר':'הצג טיימר'}
+function setProg(p){$('bar').style.width=Math.round(p*100)+'%'}
+function toggleFocus(){focus=!focus;document.body.classList.toggle('focus',focus);const b=$('focusBtn');b.classList.toggle('on',focus);b.textContent='מצב מיקוד: '+(focus?'פעיל':'כבוי');go(cur)}
+
+/* ---------- study content ---------- */
+const SEC={
+carbon:{name:'הפחמן',cards:[
+['חומר אורגני ואי-אורגני','חומר <mark>אורגני</mark> בנוי מ<mark>שלד פחמני</mark> ושייך לעולם החי: סוכר, שומן, חלבון, פלסטיק. חומר <mark>אי-אורגני</mark>: מים, מלח, חול.','במטבח: מה שאוכלים או שורפים הוא בדרך כלל אורגני. מים ומלח לא.'],
+['שלד פחמני','<mark>שרשרת של אטומי פחמן</mark> מחוברים זה לזה. אטומים אחרים, כמו מימן וחמצן, תלויים עליה.','כמו שרשרת חרוזים: החוט הוא הפחמנים, והחרוזים הקטנים תלויים עליו.'],
+['ארבעה קשרים','לפחמן יש <mark>4 קשרים</mark>. לכן הוא מתחבר להרבה אטומים ובונה שרשראות, טבעות וענפים. בגלל זה יש מיליוני תרכובות פחמן.','כמו קוביית לגו עם 4 חיבורים: אפשר לבנות ממנה כמעט הכל.'],
+['מונומרים ופולימרים','<mark>מונומר</mark> הוא יחידה קטנה. <mark>פולימר</mark> הוא שרשרת ארוכה של הרבה מונומרים.','חרוז אחד הוא מונומר. השרשרת כולה היא פולימר.'],
+['צורות של פחמן','אותו יסוד, מבנה שונה. <mark>יהלום</mark>: קשיח מאוד. <mark>גרפיט</mark>: רך ומוליך חשמל, בעפרון.','כמו לגו: אותן קוביות, ואפשר לבנות מהן מגדל חזק או שטיח רך.'],
+['תעשייה ואיכות הסביבה','מתרכובות פחמן מייצרים דלק, פלסטיק, תרופות ובדים. שריפת דלק פולטת <mark>CO2</mark>, ופלסטיק <mark>לא מתפרק</mark> בקלות ומזהם.','שקית פלסטיק נשארת בטבע שנים. לכן ממחזרים וחוסכים.']]},
+nuclear:{name:'תהליכים גרעיניים',cards:[
+['מספר אטומי','<mark>מספר הפרוטונים</mark> בגרעין. הוא קובע איזה יסוד זה. באטום ניטרלי יש גם אותו מספר של אלקטרונים.','תעודת זהות של היסוד: אין שני יסודות עם אותו מספר.'],
+['מספר מסה','<mark>פרוטונים + נויטרונים</mark>. נויטרונים = מספר מסה פחות מספר אטומי.','סופרים את כל החלקיקים הכבדים בגרעין.'],
+['איזוטופים','אטומים של <mark>אותו יסוד</mark> (אותו מספר פרוטונים) עם <mark>מספר נויטרונים שונה</mark>. מספר המסה שונה.','אחים באותה משפחה, אחד קצת כבד יותר.'],
+['התפרקות רדיואקטיבית','גרעין לא יציב <mark>פולט קרינה</mark> כדי להיות יציב יותר. לפעמים הוא הופך ליסוד אחר.','כמו מגדל קוביות שמתנדנד ומשיל קוביה כדי לא ליפול.'],
+['קרינת אלפא','נפלטים <mark>2 פרוטונים ו-2 נויטרונים</mark>. מספר אטומי יורד ב-2 ומספר מסה יורד ב-4.','אלפא: 2 למטה ו-4 למטה.'],
+['קרינת בטא','<mark>נויטרון הופך לפרוטון</mark> ונפלט אלקטרון. מספר אטומי עולה ב-1, מספר המסה לא משתנה.','בטא: אטומי עולה ב-1, מסה נשארת.'],
+['קרינת גאמא','<mark>אנרגיה בלבד</mark>, לא חלקיק. שום מספר לא משתנה והיסוד נשאר אותו יסוד.','כמו אור מנורה: יוצא אור, ולא יוצא חלק מהמנורה.']]},
+energy:{name:'אנרגיה וקשרים',cards:[
+['קשר קוולנטי','<mark>שיתוף אלקטרונים</mark> בין אל-מתכות. למשל: H2O, CO2, CH4.','שני ילדים שחולקים צעצוע.'],
+['קשר יוני','<mark>מתכת</mark> מוסרת אלקטרון ל<mark>אל-מתכת</mark>. נוצרים יונים עם מטען שנמשכים זה לזה. למשל NaCl.','אחד נותן ואחד לוקח, ואז יש משיכה ביניהם.'],
+['מטענים של יונים','מתכת הופכת ליון חיובי: Na+ ,Ca2+ ,Al3+. אל-מתכת הופכת ליון שלילי: Cl- ,S2-. סך המטענים בתרכובת הוא <mark>אפס</mark>.','מי שנותן הופך לחיובי. מי שלוקח הופך לשלילי.'],
+['יכולת קישור ונוסחה','מספר הקשרים של כל אטום: <mark>H=1, I=1, O=2, C=4, Si=4</mark>. בונים נוסחה כך שכל הקשרים מתמלאים: H2O, CH4.','כל אטום הוא יד עם אצבעות. אין אצבע פנויה.'],
+['פירוק קשרים','כדי לשבור קשר צריך להשקיע. <mark>פירוק קשרים = קליטת אנרגיה</mark>.','לשבור משהו דורש מאמץ.'],
+['יצירת קשרים','כשנוצר קשר האנרגיה משתחררת. <mark>יצירת קשרים = פליטת אנרגיה</mark>.','לחבר שני מגנטים: יש נקישה והאנרגיה משתחררת.'],
+['אקסותרמי ואנדותרמי','<mark>אקסותרמי</mark>: פולט אנרגיה, מתחמם. <mark>אנדותרמי</mark>: קולט אנרגיה, מתקרר. משווים כמה נקלט בפירוק וכמה נפלט ביצירה.','אקסו = יוצא. אנדו = נכנס.'],
+['מאזן אנרגיה','קליטה בפירוק קשרים פחות פליטה ביצירת קשרים. אם נפלט <mark>יותר</mark> ממה שנקלט, התהליך אקסותרמי.','כמו חשבון בנק: הוצאות מול הכנסות.']]},
+inquiry:{name:'החקר המדעי',cards:[
+['שאלת חקר','שאלה שאפשר <mark>לבדוק בניסוי</mark>: איך X משפיע על Y?','שאלה שאפשר לענות עליה עם מדידה.'],
+['השערה','<mark>תשובה אפשרית</mark> לפני הניסוי: אם נעשה כך, אז יקרה כך.','ניחוש מושכל לפני שבודקים.'],
+['גורם משפיע','מה ש<mark>אני משנה</mark> בכוונה בניסוי.','אני לוחץ על הכפתור.'],
+['גורם מושפע','מה ש<mark>אני מודד</mark> כדי לראות מה השתנה.','הנורה שמגיבה לכפתור.'],
+['גורמים קבועים','כל מה שנשאר <mark>זהה</mark> בכל הקבוצות, כדי שההבדל יבוא רק מהגורם המשפיע.','בתחרות ריצה כולם רצים על אותה מסלול.'],
+['בקרה','קבוצה <mark>בלי השינוי</mark>, להשוואה.','קבוצת הייחוס שמראה איך זה נראה בלי שינוי.'],
+['חזרות','לחזור על הניסוי <mark>כמה פעמים</mark> כדי שהתוצאות יהיו אמינות.','פעם אחת יכולה להיות מזל.'],
+['תוצאות ומסקנות','<mark>תוצאות</mark>: מה מדדנו. <mark>מסקנה</mark>: מה למדנו, והאם ההשערה <mark>אושרה או הופרכה</mark>.','תוצאות הן העובדות. מסקנה היא מה שהן אומרות.']]}
+};
+
+/* ---------- question bank ---------- */
+const Q=[];
+const add=(s,o)=>Q.push(Object.assign({s,id:Q.length},o));
+const mc=(s,q,o,a,h,e)=>add(s,{t:'mc',q,o,a,h,e});
+const inp=(s,q,acc,h,e)=>add(s,{t:'inp',q,acc,h,e});
+const multi=(s,q,f,h,e)=>add(s,{t:'multi',q,f,h,e});
+const fld=(l,...a)=>({l,a:a.map(String)});
+
+/* carbon */
+mc('carbon','איזה חומר הוא אורגני?',['מלח שולחן','סוכר','מים','חול'],1,'חפשו חומר שבנוי משלד פחמני.','בסוכר יש שלד פחמני, לכן הוא אורגני. מלח, מים וחול אי-אורגניים.');
+mc('carbon','מה יכולת הקישור של אטום פחמן?',['1','2','3','4'],3,'חשבו על קוביית לגו.','לפחמן 4 קשרים, ולכן הוא בונה שרשראות, טבעות וענפים.');
+mc('carbon','שרשרת ארוכה שבנויה מהרבה יחידות קטנות נקראת:',['מונומר','פולימר','איזוטופ','יון'],1,'היחידה הקטנה היא המונומר.','פולימר הוא שרשרת ארוכה של מונומרים.');
+mc('carbon','יהלום וגרפיט הם שניהם פחמן, אבל שונים מאוד. למה?',['הם מיסודות שונים','סידור האטומים שונה','מספר האטומי שונה','אחד מהם אי-אורגני'],1,'אותו יסוד. מה כן שונה?','אותו יסוד, אבל האטומים מסודרים אחרת, ולכן התכונות שונות.');
+mc('carbon','איזו צורה של פחמן מוליכה חשמל ונמצאת בעפרון?',['יהלום','גרפיט','פחם בלבד','חול'],1,'היא רכה.','גרפיט רך ומוליך חשמל, ולכן משתמשים בו בעפרון.');
+mc('carbon','מה הבעיה העיקרית בפלסטיק מבחינת הסביבה?',['הוא מתפרק מהר','הוא לא מתפרק בקלות ומצטבר','הוא פולט חמצן','הוא נמס במים'],1,'חשבו מה קורה לשקית בטבע.','פלסטיק מתפרק לאט מאוד, ולכן מצטבר ומזהם. מחזור עוזר.');
+mc('carbon','מהו שלד פחמני?',['שרשרת של אטומי פחמן מחוברים','גרעין לא יציב','סוג של קרינה','מולקולת מים'],0,'חשבו על שרשרת חרוזים.','שלד פחמני הוא שרשרת של אטומי פחמן שעליה מחוברים אטומים אחרים.');
+
+/* nuclear: isotope tables */
+function isoQ(Z,N,extra,h){
+  multi('nuclear',`השלימו את שורת הטבלה: ${nm(Z)} (${sym(Z)}), מספר אטומי ${Z}, ${N} נויטרונים${extra||''}.`,
+    [fld('מספר פרוטונים (P)',Z),fld('מספר אלקטרונים (E)',Z),fld('מספר מסה',Z+N)],
+    h||'פרוטונים = מספר אטומי. אלקטרונים באטום ניטרלי = פרוטונים. מסה = P + N.',
+    `P = ${Z}, E = ${Z}, מספר מסה = ${Z} + ${N} = ${Z+N}.`);
+}
+isoQ(8,8);isoQ(8,10);isoQ(6,6);isoQ(6,8);isoQ(17,18);isoQ(11,12);
+multi('nuclear','ארגון (Ar) באטום ניטרלי: 18 אלקטרונים ו-20 נויטרונים. השלימו.',[fld('מספר אטומי',18),fld('מספר פרוטונים',18),fld('מספר מסה',38)],'באטום ניטרלי פרוטונים = אלקטרונים.','P = 18, מספר אטומי 18, מסה = 18 + 20 = 38.');
+inp('nuclear','לאטום פחמן (מספר אטומי 6) יש 6 נויטרונים. מה מספר המסה שלו?',['12'],'6 + 6','6 + 6 = 12.');
+inp('nuclear','מהו מספר המסה של איזוטופ פחמן עם 8 נויטרונים?',['14'],'6 + 8','6 פרוטונים ועוד 8 נויטרונים = 14. זה פחמן-14.');
+mc('nuclear','איזוטופים הם אטומים של אותו יסוד שנבדלים ב:',['מספר הפרוטונים','מספר הנויטרונים','סמל היסוד','מספר האטומי'],1,'מה משתנה כשהמסה משתנה והיסוד לא?','אותו יסוד (אותם פרוטונים), אבל מספר נויטרונים שונה.');
+mc('nuclear','מה קורה למספרים אחרי פליטת קרינת גאמא?',['אטומי יורד ב-2','אטומי עולה ב-1','שום מספר לא משתנה','מסה יורדת ב-4'],2,'גאמא אינה חלקיק.','גאמא היא אנרגיה בלבד, ולכן שום מספר לא משתנה.');
+function radQ(Z,A,r,h){
+  const [z,a]=step(Z,A,r);
+  multi('nuclear',`${nm(Z)}-${A} (מספר אטומי ${Z}) פולט קרינת ${RN[r]}. השלימו מה מתקבל.`,
+   [fld('מספר אטומי אחרי',z),fld('מספר מסה אחרי',a),fld('סמל היסוד',sym(z),nm(z))],
+   h||(r==='a'?'אלפא: אטומי פחות 2, מסה פחות 4.':r==='b'?'בטא: אטומי ועוד 1, מסה לא משתנה.':'גאמא: אין שינוי.'),
+   `${RN[r]}: מספר אטומי ${z}, מספר מסה ${a}, היסוד הוא ${nm(z)} (${sym(z)}).`);
+}
+radQ(84,209,'a');radQ(16,32,'b');radQ(9,20,'b');radQ(83,210,'b');radQ(82,205,'b');radQ(83,205,'g','גאמא לא משנה שום מספר.');
+multi('nuclear','בגרעין של פולוניום-209 (מספר אטומי 84): כמה פרוטונים וכמה נויטרונים?',[fld('פרוטונים',84),fld('נויטרונים',125)],'נויטרונים = מסה פחות אטומי.','P = 84 ומספר הנויטרונים 209 פחות 84 = 125.');
+function chainQ(Z,A,seq,txt){
+  let z=Z,a=A,f=[],e=[];
+  seq.forEach((r,i)=>{[z,a]=step(z,a,r);f.push(fld(`אחרי שלב ${i+1} (${RN[r]})`,sym(z)+a,nm(z)+a));e.push(`${RN[r]}: ${sym(z)}-${a}`)});
+  multi('nuclear',`${txt} כתבו בכל שלב את היסוד ומספר המסה, בצורה כמו Th-234.`,f,'בכל שלב חשבו מחדש: אלפא (2-,4-), בטא (1+, מסה זהה).',e.join(', ')+'.');
+}
+chainQ(92,238,['a','b','b','a'],'אורניום-238 (מספר אטומי 92) עובר שרשרת: אלפא, בטא, בטא, אלפא.');
+chainQ(90,232,['a','b','b','a'],'תוריום-232 (מספר אטומי 90) עובר שרשרת: אלפא, בטא, בטא, אלפא.');
+chainQ(84,209,['a','b','g'],'פולוניום-209 (מספר אטומי 84) עובר: אלפא, בטא, גאמא.');
+mc('nuclear','איזה קרינה גורמת לירידה של 2 במספר האטומי ו-4 במספר המסה?',['אלפא','בטא','גאמא','כולן'],0,'2 פרוטונים ו-2 נויטרונים נפלטים.','אלפא: נפלטים 2 פרוטונים ו-2 נויטרונים.');
+
+/* energy */
+const T1=[['Cl2 ← Cl + Cl','פירוק קשרים','קליטת אנרגיה'],['H + H ← H2','יצירת קשרים','פליטת אנרגיה']];
+T1.forEach(r=>mc('energy',`בתגובה ${r[0]}: מה קורה?`,['יצירת קשרים ופליטת אנרגיה','פירוק קשרים וקליטת אנרגיה','יצירת קשרים וקליטת אנרגיה','פירוק קשרים ופליטת אנרגיה'],
+  r[1]==='פירוק קשרים'?1:0,'שבירה דורשת אנרגיה. חיבור משחרר אנרגיה.',`${r[1]}, ולכן ${r[2]}.`));
+mc('energy','בתגובה 2H2 + O2 ← 2H2O: מה קורה למולקולות המימן והחמצן (המגיבים)?',['נוצרים קשרים, פליטה','מתפרקים קשרים, קליטה','אין שינוי','מתפרקים קשרים, פליטה'],1,'המגיבים מתפרקים לאטומים.','בתחילת התגובה הקשרים במגיבים מתפרקים, ולכן נקלטת אנרגיה.');
+mc('energy','באותה תגובה, מה קורה למולקולת המים (התוצר)?',['נוצרים קשרים, פליטה','מתפרקים קשרים, קליטה','נוצרים קשרים, קליטה','אין שינוי'],0,'התוצר נבנה.','במים נוצרים קשרים חדשים, ולכן נפלטת אנרגיה.');
+mc('energy','תהליך שבו נפלטת יותר אנרגיה ביצירת קשרים ממה שנקלטת בפירוק:',['אנדותרמי','אקסותרמי','איזוטופי','אורגני'],1,'יוצא יותר ממה שנכנס.','פולטים יותר ממה שקולטים: אקסותרמי.');
+mc('energy','המסת סידן כלורי במים גרמה לעלייה בטמפרטורה. איזה תהליך זה?',['אקסותרמי','אנדותרמי','אין אנרגיה בתהליך','אי אפשר לדעת'],0,'מה אומרת עלייה בטמפרטורה?','עליית הטמפרטורה אומרת שנפלטה אנרגיה למים: אקסותרמי.');
+multi('energy','שריפת מתאן: CH4 + 2O2 ← CO2 + 2H2O. נתון (kJ למול קשר): C-H 410, O=O 500, C=O 800, O-H 460. חשבו.',
+ [fld('אנרגיה שנקלטת בפירוק (4 קשרי C-H ו-2 קשרי O=O)',2640),fld('אנרגיה שנפלטת ביצירה (2 קשרי C=O ו-4 קשרי O-H)',3440),fld('כמה אנרגיה נפלטת נטו',800)],
+ 'פירוק: 4×410 ועוד 2×500. יצירה: 2×800 ועוד 4×460.','קליטה: 1640 + 1000 = 2640. פליטה: 1600 + 1840 = 3440. נפלטת נטו 3440 פחות 2640 = 800 kJ, לכן התגובה אקסותרמית.');
+multi('energy','תגובה: 2H2 + O2 ← 2H2O. נתון (kJ): H-H 436, O=O 498, O-H 463. חשבו.',
+ [fld('אנרגיה שנקלטת בפירוק (2 קשרי H-H ועוד O=O)',1370),fld('אנרגיה שנפלטת ביצירה (4 קשרי O-H)',1852),fld('כמה אנרגיה נפלטת נטו',482)],
+ 'פירוק: 2×436 ועוד 498. יצירה: 4×463.','קליטה: 872 + 498 = 1370. פליטה: 4×463 = 1852. נטו נפלטים 482 kJ: אקסותרמי.');
+const FM=[['מימן (יכולת 1) וחמצן (2)','H2O'],['פחמן (4) וחמצן (2)','CO2'],['פחמן (4) ומימן (1)','CH4'],['צורן (4) ומימן (1)','SiH4'],['מימן (1) ויוד (1)','HI'],['צורן (4) וחמצן (2)','SiO2'],['פחמן (4) ויוד (1)','CI4']];
+FM.forEach(([d,f])=>inp('energy',`בנו נוסחה לתרכובת של ${d}.`,[f],'מצאו מספרים שמאזנים את הקשרים: סך הקשרים של שני הצדדים שווה.',`הנוסחה היא ${f}, כי הקשרים של שני הסוגים מתמלאים בדיוק.`));
+mc('energy','איזה קשר יש ב-NaCl?',['קוולנטי','יוני','אין קשר','מתכתי בלבד'],1,'מתכת ועוד אל-מתכת.','נתרן (מתכת) מוסר אלקטרון לכלור (אל-מתכת): קשר יוני.');
+mc('energy','איזה קשר יש במולקולת מים?',['קוולנטי','יוני','אין קשר','לא ידוע'],0,'שתי אל-מתכות.','שתי אל-מתכות חולקות אלקטרונים: קשר קוולנטי.');
+[['Cl','Cl-',['Cl+','Cl-','Cl2+','Cl2-'],1,'אל-מתכת לוקחת 1 אלקטרון.'],['Ca','Ca2+',['Ca+','Ca2-','Ca2+','Ca-'],2,'מתכת מוסרת 2 אלקטרונים.'],['Al','Al3+',['Al3+','Al+','Al3-','Al2+'],0,'אלומיניום מוסר 3 אלקטרונים.'],['S','S2-',['S2+','S-','S2-','S3-'],2,'גופרית לוקחת 2 אלקטרונים.']].forEach(([e,c,o,a,x])=>mc('energy',`מהו המטען של יון ${e}?`,o,a,'מתכת נותנת ונהיית חיובית. אל-מתכת לוקחת ונהיית שלילית.',`${x} המטען הוא ${c}.`));
+
+/* inquiry */
+const SC='תלמידה בדקה האם כמות האור משפיעה על גובה נבטי שעועית. היא שמה 3 עציצים באור ו-3 עציצים בחושך, השקתה את כולם ב-50 מ״ל מים ביום, באותה אדמה ובאותה טמפרטורה, ומדדה את הגובה אחרי שבועיים. באור הגובה הממוצע היה 12 ס״מ ובחושך 4 ס״מ. ';
+mc('inquiry',SC+'מה הגורם המשפיע?',['גובה הנבטים','כמות האור','כמות המים','הטמפרטורה'],1,'מה היא שינתה בכוונה?','הגורם המשפיע הוא מה ששינו בכוונה: כמות האור.');
+mc('inquiry',SC+'מה הגורם המושפע?',['כמות האור','גובה הנבטים','סוג האדמה','מספר העציצים'],1,'מה היא מדדה?','הגורם המושפע הוא מה שמודדים: גובה הנבטים.');
+mc('inquiry',SC+'איזה מהבאים הוא גורם קבוע?',['האור','גובה הנבט','כמות המים בכל יום','התוצאה'],2,'מה נשאר זהה בכל העציצים?','כמות המים, האדמה והטמפרטורה נשארו זהות: גורמים קבועים.');
+mc('inquiry',SC+'למה השתמשה ב-3 עציצים בכל תנאי ולא באחד?',['כדי שיהיה יפה','חזרות: כדי שהתוצאה תהיה אמינה','כדי לשנות את ההשערה','אין סיבה'],1,'חשבו על מזל.','זו חזרות. כמה עציצים מראים שהתוצאה לא מקרית.');
+mc('inquiry',SC+'ההשערה שלה הייתה: אור מגביר גדילה. מה המסקנה?',['ההשערה הופרכה','ההשערה אושרה','אי אפשר להסיק כלום','האור לא משפיע'],1,'האור הוביל לגובה גדול יותר.','התוצאות תומכות בהשערה, ולכן היא אושרה.');
+mc('inquiry',SC+'איזו מסקנה מתאימה לתוצאות?',['האור משפיע על צבע העלים','האור משפיע על גובה הנבטים של שעועית','כל הצמחים גדלים רק באור','מים לא משפיעים'],1,'מסקנה חייבת להתבסס על מה שנמדד.','מסקנה צריכה להתבסס על התוצאות: האור השפיע על גובה הנבטים.');
+mc('inquiry','איזו מהבאות היא שאלת חקר טובה?',['האם צמחים יפים?','איך כמות הדשן משפיעה על גובה צמחי עגבנייה?','מה הצמח האהוב עליי?','למה צמחים ירוקים?'],1,'אפשר לבדוק אותה במדידה.','שאלת חקר אפשר לבדוק בניסוי, עם גורם משפיע וגורם מושפע.');
+
+/* ---------- evaluation ---------- */
+function evalQ(q,a){
+  if(q.t==='mc')return{ok:a===q.a,d:[]};
+  if(q.t==='inp')return{ok:q.acc.map(norm).includes(norm(a)),d:[]};
+  const d=q.f.map((f,i)=>f.a.map(norm).includes(norm(a[i]||'')));
+  return{ok:d.every(Boolean),d};
+}
+const ansTxt=(q,a)=>q.t==='mc'?q.o[a]:q.t==='inp'?a:q.f.map((f,i)=>a[i]||'(ריק)').join(' | ');
+const corTxt=q=>q.t==='mc'?q.o[q.a]:q.t==='inp'?q.acc[0]:q.f.map(f=>f.a[0]).join(' | ');
+const OKM=['כל הכבוד!','מצוין, ממשיכים!','בדיוק נכון!','יפה מאוד!'],NOM=['כמעט! לטעות זה חלק מהלמידה.','לא נורא, בואו נבין למה.','קרוב. הנה ההסבר.'];
+
+/* ---------- runner ---------- */
+let R=null;
+function startRun(el,list,mode,done){R={el,list,i:0,mode,res:[],done,tried:false,fresh:true,right:0};drawRun()}
+function drawRun(){
+  const q=R.list[R.i];
+  if(!q){setProg(1);return R.done(R)}
+  if(R.fresh){R.tried=false;R.fresh=false}
+  setProg(R.i/R.list.length);
+  let h=`<div class="qh"><div class="q">${R.i+1} מתוך ${R.list.length}. ${q.q}</div><button class="say" onclick="sayQ()">הקרא לי</button></div>`;
+  if(q.t==='mc')h+=q.o.map((o,j)=>`<button class="opt" onclick="sub(${j})">${o}</button>`).join('');
+  else if(q.t==='inp')h+=`<input type="text" id="f0" placeholder="כתבו כאן" onkeydown="if(event.key==='Enter')subT()"><div class="row"><button class="go" onclick="subT()">בדיקה</button></div>`;
+  else h+=q.f.map((f,j)=>`<label for="f${j}">${f.l}</label><input type="text" id="f${j}" onkeydown="if(event.key==='Enter')subT()">`).join('')+`<div class="row"><button class="go" onclick="subT()">בדיקה</button></div>`;
+  if(R.mode==='practice')h+=`<div class="row"><button class="lnk" onclick="$('hn').hidden=!$('hn').hidden">רמז</button></div><div class="hint" id="hn" hidden>${q.h}</div>`;
+  h+=`<div id="fb"></div>`;
+  R.el.innerHTML=h;
+}
+function sayQ(){const q=R.list[R.i];speak(q.q+'. '+(q.t==='mc'?q.o.join('. '):q.t==='multi'?q.f.map(f=>f.l).join('. '):''))}
+function subT(){const q=R.list[R.i];const a=q.t==='inp'?$('f0').value:q.f.map((f,j)=>$('f'+j).value);if(q.t==='inp'&&!a.trim())return;sub(a)}
+function sub(a){
+  const q=R.list[R.i],ev=evalQ(q,a);
+  if(R.mode==='exam'){R.res.push({q,a,ok:ev.ok});R.i++;R.fresh=true;return drawRun()}
+  if(q.t==='mc'){const bs=R.el.querySelectorAll('.opt');bs[a].classList.add(ev.ok?'ok':'bad');ev.ok?bs.forEach(b=>b.disabled=true):bs[a].disabled=true}
+  else q.t==='multi'?ev.d.forEach((x,j)=>$('f'+j).style.borderColor=x?'var(--ok)':'var(--bad)'):$('f0').style.borderColor=ev.ok?'var(--ok)':'var(--bad)';
+  if(ev.ok){if(!R.tried)R.right++;R.res.push({q,ok:!R.tried});$('fb').innerHTML=`<div class="fb ok"><b>${rnd(OKM)}</b>${q.e}</div><div class="row"><button class="go" onclick="R.i++;R.fresh=true;drawRun()">השאלה הבאה</button></div>`}
+  else{R.tried=true;$('fb').innerHTML=`<div class="fb bad"><b>${rnd(NOM)}</b>${q.e}</div><div class="row"><button class="alt" onclick="drawRun()">נסו שוב</button><button class="lnk" onclick="R.res.push({q,ok:false});R.i++;R.fresh=true;drawRun()">דלגו לשאלה הבאה</button></div>`}
+}
+function pracDone(r){
+  r.el.innerHTML=`<div class="q">סיימתם את התרגול</div><p>${r.right} מתוך ${r.list.length} נכונות בניסיון הראשון. אפשר לחזור על מה שהיה קשה.</p><div class="row"><button class="go" onclick="go(cur)">תרגול מחדש</button></div>`;
+}
+
+/* ---------- views ---------- */
+let cur='carbon',ss={};
+function nav(){
+  const it=[...Object.keys(SEC).map(k=>[k,SEC[k].name]),['exam','מבחן מסכם']];
+  $('nav').innerHTML=it.map(([k,n])=>`<button class="${k===cur?'on':''}" onclick="go('${k}')">${n}</button>`).join('');
+}
+function go(k){stopTTS();cur=k;nav();setProg(0);k==='exam'?examStart():renderSec(k);window.scrollTo(0,0)}
+let simOpen={};
+function cardHTML(k,i){
+  const c=SEC[k].cards[i],id=`c${k}${i}`;
+  return `<div class="card"><div id="${id}"><h3>${c[0]}</h3><p>${c[1]}</p></div><div class="row"><button class="say" onclick="sayEl('${id}')">הקרא לי</button><button class="lnk" onclick="$('${id}s').hidden=!$('${id}s').hidden">תסביר לי עוד יותר פשוט</button></div><div class="simple" id="${id}s" hidden>${c[2]} <button class="say" onclick="sayEl('${id}s')">הקרא לי</button></div></div>`;
+}
+function renderSec(k){
+  const s=SEC[k],S=ss[k]||(ss[k]={step:0,ph:'study'});
+  const steps=s.cards.map((_,i)=>cardHTML(k,i));if(k==='nuclear')steps.push(simHTML());
+  let h=`<h2 class="hf">${s.name}</h2>`;
+  if(focus){
+    if(S.ph==='study'){
+      h+=steps[S.step]+`<div class="row"><button class="alt" onclick="stp('${k}',-1)" ${S.step?'':'disabled'}>הקודם</button><span>${S.step+1} מתוך ${steps.length}</span><button class="go" onclick="stp('${k}',1)">${S.step===steps.length-1?'לתרגול':'הבא'}</button></div>`;
+      setProg((S.step+1)/steps.length);
+    }else h+=`<div class="box" id="prac"></div><div class="row"><button class="lnk" onclick="ss['${k}'].ph='study';ss['${k}'].step=0;renderSec('${k}')">חזרה ללמידה</button></div>`;
+  }else h+=`<div class="grid">${steps.join('')}</div><h2>תרגול</h2><div class="box" id="prac"></div>`;
+  $('main').innerHTML=h;
+  if($('si'))simRun();
+  if($('prac'))startRun($('prac'),shuf(Q.filter(q=>q.s===k)),'practice',pracDone);
+}
+function stp(k,d){const S=ss[k],n=SEC[k].cards.length+(k==='nuclear'?1:0);S.step+=d;if(S.step>=n){S.ph='practice'}stopTTS();renderSec(k)}
+
+/* simulator */
+const ISO=[[84,209],[16,32],[9,20],[83,210],[92,238],[90,232],[6,14],[88,226]];
+function simHTML(){
+  return `<div class="card wide"><h3>סימולטור התפרקות</h3><p>בחרו איזוטופ וסוג קרינה, וראו מה משתנה בגרעין.</p><div class="sim"><div><label>איזוטופ</label><select class="big" id="si" onchange="simRun()">${ISO.map((x,i)=>`<option value="${i}">${nm(x[0])}-${x[1]}</option>`).join('')}</select></div><div><label>סוג קרינה</label><select class="big" id="sr" onchange="simRun()"><option value="a">אלפא</option><option value="b">בטא</option><option value="g">גאמא</option></select></div></div><div id="so"></div></div>`;
+}
+function simRun(){
+  const [Z,A]=ISO[+$('si').value],r=$('sr').value,[z,a]=step(Z,A,r);
+  const note=r==='a'?'נפלטו 2 פרוטונים ו-2 נויטרונים.':r==='b'?'נויטרון אחד הפך לפרוטון ונפלט אלקטרון.':'נפלטה אנרגיה בלבד. הגרעין לא השתנה.';
+  const c=(x,y)=>x!==y?' class="ch"':'';
+  $('so').innerHTML=`<div class="eq">${iso(A,Z,sym(Z))} &rarr; ${iso(a,z,sym(z))}</div><p style="text-align:center">${note} <button class="say" onclick="speak('${nm(Z)} ${A} פולט קרינת ${RN[r]}. מתקבל ${nm(z)} ${a}. ${note}')">הקרא לי</button></p>
+  <div class="res"><div>פרוטונים לפני<b>${Z}</b></div><div${c(Z,z)}>פרוטונים אחרי<b>${z}</b></div><div>נויטרונים לפני<b>${A-Z}</b></div><div${c(A-Z,a-z)}>נויטרונים אחרי<b>${a-z}</b></div><div>מספר מסה לפני<b>${A}</b></div><div${c(A,a)}>מספר מסה אחרי<b>${a}</b></div><div>היסוד לפני<b>${nm(Z)}</b></div><div${c(Z,z)}>היסוד אחרי<b>${nm(z)}</b></div></div>`;
+}
+
+/* exam */
+let lastExam=null;
+function examStart(){
+  $('main').innerHTML=`<h2 class="hf">סימולציית מבחן מסכם</h2><div class="box"><p>14 שאלות מכל הנושאים. בלי רמזים ובלי משוב באמצע. בסוף תקבלו ציון, וגם תרגול רק על מה שטעיתם בו.</p><div class="row"><button class="go" onclick="examGo()">מתחילים</button></div></div>`;
+}
+function examGo(){
+  const pk=(s,n)=>shuf(Q.filter(q=>q.s===s)).slice(0,n);
+  const list=shuf([...pk('carbon',3),...pk('nuclear',5),...pk('energy',3),...pk('inquiry',3)]);
+  $('main').innerHTML=`<div class="box" id="ex"></div>`;
+  startRun($('ex'),list,'exam',examEnd);
+}
+function examEnd(r){
+  const w=r.res.filter(x=>!x.ok),sc=Math.round((r.res.length-w.length)/r.res.length*100);
+  lastExam=w.map(x=>x.q);
+  r.el.innerHTML=`<div class="score">${sc}</div><p style="text-align:center">${r.res.length-w.length} נכונות מתוך ${r.res.length}. ${sc>=85?'עבודה מצוינת!':sc>=60?'בסיס טוב, ויש מה לחזק.':'זה בסדר, בדיוק בשביל זה יש תרגול חוזר.'}</p>`+
+   (w.length?`<h2>מה לתקן</h2>`+w.map(x=>`<div class="rev"><b>${x.q.q}</b>התשובה שלכם: ${ansTxt(x.q,x.a)}<br>התשובה הנכונה: ${corTxt(x.q)}<br>${x.q.e}</div>`).join('')+`<div class="row"><button class="go" onclick="redo()">תרגול רק על הטעויות</button><button class="alt" onclick="examGo()">מבחן חדש</button></div>`:`<div class="row"><button class="go" onclick="examGo()">מבחן חדש</button></div>`);
+}
+function redo(){$('main').innerHTML=`<h2 class="hf">תרגול חוזר על הטעויות</h2><div class="box" id="ex"></div>`;startRun($('ex'),lastExam,'practice',r=>{r.el.innerHTML=`<div class="q">סיימתם את התרגול על הטעויות</div><p>${r.right} מתוך ${r.list.length} נכונות בניסיון הראשון.</p><div class="row"><button class="go" onclick="examGo()">מבחן חדש</button></div>`})}
+
+nav();go('carbon');
+</script>
+</body>
+</html>
